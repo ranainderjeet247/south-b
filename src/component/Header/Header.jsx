@@ -1,15 +1,14 @@
-import React, { useContext } from "react";
 import { Link } from "react-router-dom";
-import { ThemeContext } from "../../context/ThemeContext";
-import './Header.css';
+import { DEFAULT_WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "../../constants/site";
+import "./Header.css";
 
 export default function Header() {
-  const { toggleTheme, theme } = useContext(ThemeContext);
+  const message = encodeURIComponent(DEFAULT_WHATSAPP_MESSAGE);
 
   return (
     <header className="header">
       <h1 className="logo">
-        <img src='/assets/logo.png' />
+        <img src="/assets/logo.png" alt="South-B logo" />
       </h1>
 
       <nav className="nav">
@@ -17,16 +16,21 @@ export default function Header() {
         <Link to="/about">About</Link>
       </nav>
 
-      <div class="header-right-button">
-        <button className="get-id-button header-btn" onClick={() => {
-          window.open(`https://wa.me/919999999999?text=hello`, "_blank")
-        }}>
+      <div className="header-right-button">
+        <button
+          type="button"
+          className="get-id-button header-btn"
+          onClick={() => {
+            window.open(
+              `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+              "_blank",
+              "noopener,noreferrer",
+            );
+          }}
+        >
           Get Id
         </button>
 
-        {/* <button className="header-btn" onClick={toggleTheme}>
-          {theme === "dark" ? "🌞 Light" : "🌙 Dark"}
-        </button> */}
       </div>
     </header>
   );
