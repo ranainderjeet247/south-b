@@ -1,0 +1,104 @@
+:root {
+  /* 🎨 Color Palette */
+  --primary-color: #6c5ce7;
+  --secondary-color: #00cec9;
+  --ternary-color: #fd79a8;
+  --quarter-color: #ffeaa7;
+  --fifth-color: #00b894;
+  --sixth-color: #fab1a0;
+
+  /* 🌗 Theme Colors */
+  --bg-color: #1e1e2f;
+  --text-color: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.05);
+
+  /* 📏 Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  /* 🔤 Font Sizes */
+  --font-sm: 0.9rem;
+  --font-md: 1.1rem;
+  --font-lg: 1.8rem;
+
+  /* 🔲 Sizes */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+
+  /* ⚡ Transition */
+  --transition-fast: 0.3s;
+}
+
+/* Light Theme Override */
+body.light {
+  --bg-color: #f5f7fa;
+  --text-color: #111;
+  --card-bg: rgba(0, 0, 0, 0.05);
+}
+
+/* Apply theme */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  /* DARK THEME */
+  body.dark {
+    background: linear-gradient(135deg, #45454e, #3838c08c);
+    color: #fff;
+  }
+  
+  /* LIGHT THEME */
+  body.light {
+    background: linear-gradient(135deg, #f5f7fa, #e4e7eb);
+    color: #111;
+  }
+  
+  /* Container */
+  .app-container {
+    padding: 20px;
+  }
+  
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  
+  .logo {
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  /* Nav */
+  .nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: inherit;
+    font-weight: 500;
+  }
+  
+  .nav a:hover {
+    text-decoration: underline;
+  }
+ 
+  /* Page View */
+  .page-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+
