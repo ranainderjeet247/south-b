@@ -1,31 +1,80 @@
 .card {
-  margin-top: 10px;
-  padding: var(--spacing-md);
-  border: 1px solid var(--border-color);
+  margin-top: var(--spacing-sm);
+  padding: 0;
+  border: var(--size-border-width) solid var(--border-color);
   border-radius: var(--radius-lg);
   background: var(--card-bg);
   color: var(--text-color);
   cursor: pointer;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
-.card:hover {
-  transform: translateY(-6px) scale(1.01);
+.card:hover,
+.card:focus-within {
+  transform: translateY(calc(-1 * var(--spacing-xs))) scale(1.01);
   border-color: var(--primary-color);
+  background: var(--surface-elevated);
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--secondary-color);
-  outline-offset: 3px;
+  outline: var(--size-outline-width) solid var(--secondary-color);
+  outline-offset: var(--spacing-xs);
 }
 
-.card h2 {
-  margin: 0 0 var(--spacing-sm);
-  font-size: var(--font-lg);
+.card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-color);
 }
 
 .card-image {
+  display: block;
   width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background: var(--card-overlay-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.card:hover .card__overlay,
+.card:focus-within .card__overlay {
+  opacity: 1;
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--white);
+  text-align: center;
+  text-shadow: var(--card-title-text-shadow);
+  transform: translateY(var(--card-title-slide-distance));
+  transition:
+    transform var(--transition-normal),
+    opacity var(--transition-normal);
+  opacity: 0;
+}
+
+.card:hover .card__title,
+.card:focus-within .card__title {
+  transform: translateY(0);
+  opacity: 1;
 }

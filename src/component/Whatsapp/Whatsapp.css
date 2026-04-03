@@ -1,14 +1,14 @@
 .whatsapp-float {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  width: 52px;
-  height: 52px;
+  right: var(--spacing-lg);
+  bottom: var(--spacing-lg);
+  width: var(--size-whatsapp);
+  height: var(--size-whatsapp);
   border: 0;
-  border-radius: 999px;
-  background: #25d366;
-  color: #ffffff;
-  font-size: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp-color);
+  color: var(--white);
+  font-size: var(--font-lg);
   cursor: pointer;
   box-shadow: var(--shadow-md);
   transition: transform var(--transition-fast);
@@ -19,6 +19,6 @@
 }
 
 .whatsapp-float:focus-visible {
-  outline: 2px solid var(--secondary-color);
-  outline-offset: 2px;
+  outline: var(--size-outline-width) solid var(--secondary-color);
+  outline-offset: var(--size-outline-width);
 }

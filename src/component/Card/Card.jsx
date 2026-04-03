@@ -21,8 +21,12 @@ export default function Card({ data }) {
       tabIndex={0}
       aria-label={`Open ${data.title} on WhatsApp`}
     >
-      <h2>{data.title}</h2>
-      <img className="card-image" src={data.imgSrc} alt={data.title} />
+      <div className="card__media">
+        <img className="card-image" src={data.imgSrc} alt="" />
+        <div className="card__overlay" aria-hidden="true">
+          <h2 className="card__title">{data.title}</h2>
+        </div>
+      </div>
     </article>
   );
 }
