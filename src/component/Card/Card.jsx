@@ -1,10 +1,12 @@
 import "./Card.css";
 import { WHATSAPP_NUMBER } from "../../constants/site";
+import { goToWhatsapp } from  '../../utils/common';
 
 export default function Card({ data }) {
+
   const openWhatsApp = () => {
     const encodedMessage = encodeURIComponent(data.code ?? "");
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, "_self");
+    goToWhatsapp(WHATSAPP_NUMBER, encodedMessage);
   };
 
   return (

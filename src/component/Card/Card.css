@@ -95,11 +95,13 @@
 
   .card__overlay {
     padding: var(--card-overlay-padding-mobile);
+    opacity: 1;
   }
 
   .card__title {
     font-size: var(--card-title-font-mobile);
     line-height: 1.2;
+    opacity: 1;
   }
 }
 

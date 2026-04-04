@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "../../constants/site";
+import { goToWhatsapp } from  '../../utils/common';
 import "./Whatsapp.css";
 
 export default function WhatsAppFloat() {
@@ -23,9 +24,7 @@ export default function WhatsAppFloat() {
       type="button"
       className="whatsapp-float"
       aria-label="Chat on WhatsApp"
-      onClick={() =>
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_self")
-      }
+      onClick={() => goToWhatsapp(WHATSAPP_NUMBER, message) }
     >
       💬
     </button>

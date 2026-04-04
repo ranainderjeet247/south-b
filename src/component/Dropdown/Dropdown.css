@@ -57,3 +57,9 @@
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
 }
+
+@media (max-width: 400px) {
+  .dropdown {
+    display: none;
+  }
+}
