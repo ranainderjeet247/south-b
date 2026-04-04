@@ -34,7 +34,7 @@
 
 .logo img {
   width: var(--size-logo-width);
-  max-width: var(--size-logo-max-width);
+  max-width: var(--size-logo-max-width-m);
   height: auto;
 }
 
@@ -150,6 +150,7 @@
 @media (max-width: 560px) {
   .logo img {
     width: var(--size-logo-width-mobile);
+    max-width: var(--size-logo-max-width);
   }
 
   .header-nav {

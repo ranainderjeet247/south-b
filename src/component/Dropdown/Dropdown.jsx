@@ -62,7 +62,7 @@ export default function Dropdown({
           showDividers={showDividers}
           dividerColor={dividerColor}
           onItemClick={(item) => {
-            item.onClick?.();
+            item.onClick?.(item);
             close();
           }}
         />

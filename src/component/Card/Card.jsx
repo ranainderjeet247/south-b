@@ -1,8 +1,10 @@
-import "./Card.css";
 import { WHATSAPP_NUMBER } from "../../constants/site";
-import { goToWhatsapp } from  '../../utils/common';
+import { goToWhatsapp } from "../../utils/common";
+import { useInView } from "../../hooks/useInViewHooks";
+import "./Card.css";
 
 export default function Card({ data }) {
+  const [cardRef, isVisible] = useInView();
 
   const openWhatsApp = () => {
     const encodedMessage = encodeURIComponent(data.code ?? "");
@@ -11,6 +13,7 @@ export default function Card({ data }) {
 
   return (
     <article
+      ref={cardRef}
       className={`card ${data?.type ? `card-${data.type}` : ""}`}
       onClick={openWhatsApp}
       onKeyDown={(event) => {
@@ -24,7 +27,12 @@ export default function Card({ data }) {
       aria-label={`Open ${data.title} on WhatsApp`}
     >
       <div className="card__media">
-        <img className="card-image" src={data.imgSrc} alt="" />
+        {isVisible ? (
+          <img className="card-image" src={data.imgSrc} alt={data.title} />
+        ) : (
+          <div className="card-image placeholder" />
+        )}
+
         <div className="card__overlay" aria-hidden="true">
           <h2 className="card__title">{data.title}</h2>
         </div>
