@@ -12,7 +12,7 @@ export function normalizeOptionItems(items) {
       label: item.label ?? String(item.value ?? index),
       value: item.value ?? item.label,
       onClick: item.onClick,
-      key: String(item.value ?? item.label ?? index),
+      key: item.id
     };
   });
 }

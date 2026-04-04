@@ -48,9 +48,12 @@
 
 .dropdown__list {
   position: absolute;
+  width: 220px;
+  height: 60vh;
+  overflow: auto;
   z-index: 50;
   top: calc(100% + var(--spacing-xs));
-  left: 0;
+  right: 0px;
   min-width: 100%;
   background: var(--surface-elevated);
   border: var(--size-border-width) solid var(--border-color);

@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import PageView from "../component/PageView/PageView";
 import OptionList from "../component/OptionList/OptionList";
-import { SPORTS_CARDS, INDOOR_SPORTS_CARDS } from '../constants/site';
+import { SPORTS_CARDS, INDOOR_SPORTS_CARDS, WHATSAPP_NUMBER } from '../constants/site';
 import useWindowSize from '../hooks/useWindowResizeHook';
+import { goToWhatsapp } from "../utils/common";
 
 
 const SIDEBAR_ITEMS = [...SPORTS_CARDS, ...INDOOR_SPORTS_CARDS].map((data, index) => ({
-  label: data.title, onClick: () => {}, value: data.code, id: index
+  label: data.title, onClick: (i) => goToWhatsapp(WHATSAPP_NUMBER, i.value), value: data.code, id: index
 }));
 
 
@@ -18,7 +19,7 @@ export default function Home() {
   const size = useWindowSize();
 
   const handleFilterItemClick = useCallback((item) => {
-    item.onClick?.();
+    item.onClick?.(item);
     setMobileFiltersOpen(false);
   }, []);
 
@@ -74,6 +75,7 @@ export default function Home() {
             showDividers
             listRole="list"
             onItemClick={handleFilterItemClick}
+            id="side-bar-options"
           />
         </aside>
         <div className="home-main">

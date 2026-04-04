@@ -1,12 +1,17 @@
 import { NavLink } from "react-router-dom";
 import Dropdown from "../Dropdown/Dropdown";
-import { DEFAULT_WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "../../constants/site";
+import { DEFAULT_WHATSAPP_MESSAGE, WHATSAPP_NUMBER, INDOOR_SPORTS_CARDS, SPORTS_CARDS} from "../../constants/site";
 import { goToWhatsapp } from '../../utils/common';
 import "./Header.css";
 
+
 export default function Header() {
   const message = encodeURIComponent(DEFAULT_WHATSAPP_MESSAGE);
+  const gameList = [...SPORTS_CARDS, ...INDOOR_SPORTS_CARDS].map((data, index) => ({
+    label: data.title, onClick: (i) => goToWhatsapp(WHATSAPP_NUMBER, i.value), value: data.code, id: index,
+  }));
 
+  
   return (
     <>
       <header className="header">
@@ -39,10 +44,8 @@ export default function Header() {
           <div className="header-actions">
           <Dropdown
               label="Sports"
-              items={[
-                "Cricket",
-                { label: "Football", onClick: () => console.log("football") },
-              ]}
+              items={gameList}
+              showDividers={true}
             />
 
             <button
